@@ -16,10 +16,9 @@ public interface ClickEventRepository extends JpaRepository<ClickEvent, Long> {
         String getClickDay();
         Long getClicks();
     }
-
-    @Query(value = "SELECT DATE_FORMAT(clicked_at, '%Y-%m-%d') AS clickDay, COUNT(*) AS clicks "
+    @Query(value = "SELECT TO_CHAR(clicked_at, 'YYYY-MM-DD') AS \"clickDay\", COUNT(*) AS \"clicks\" "
             + "FROM click_events WHERE short_code = :code AND clicked_at >= :since "
-            + "GROUP BY DATE_FORMAT(clicked_at, '%Y-%m-%d') ORDER BY clickDay",
+            + "GROUP BY 1 ORDER BY 1",
             nativeQuery = true)
     List<DailyClicks> countByDay(@Param("code") String code, @Param("since") LocalDateTime since);
 }
